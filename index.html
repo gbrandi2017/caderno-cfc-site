@@ -76,7 +76,7 @@
   <header>
     <div class="selo">Caderno CFC · aplicativo Android e versão web</div>
     <h1>Política de Privacidade</h1>
-    <p class="data">Última atualização: 23 de novembro de 2026 · versão 1.3.6</p>
+    <p class="data">Última atualização: 4 de dezembro de 2026 (pedidos de acesso da versão web)</p>
   </header>
 
   <h2>Resumo</h2>
@@ -171,14 +171,23 @@
   <p><strong>Pedido de acesso e envio do código.</strong> O formulário da página inicial vai para o
   serviço de acessos do Caderno CFC, um programa do Google Apps Script na conta Google do
   desenvolvedor. Ele registra o pedido numa planilha do Google Planilhas, separa um código de
-  acesso para você e o envia pelo Gmail do desenvolvedor, na hora. Ficam registrados: nome,
+  acesso para você e o envia por e-mail. Ficam registrados: nome,
   e-mail, exame informado, data do pedido, código emitido, datas de envio do e-mail e situação
   do acesso (ativo ou revogado). O mesmo e-mail que pedir de novo recebe o mesmo código, e endereços
   que caem na mesma caixa de entrada (como nome+algo@gmail.com) contam como o mesmo e-mail. Os
   serviços do Google podem processar esses dados fora do Brasil (transferência internacional),
-  segundo a <a href="https://policies.google.com/privacy?hl=pt-BR">política de privacidade do Google</a>.
-  Se o serviço automático estiver fora do ar, o pedido segue pelo Formspree, descrito abaixo, e o
-  código é enviado manualmente.</p>
+  segundo a <a href="https://policies.google.com/privacy?hl=pt-BR">política de privacidade do Google</a>.</p>
+  <p><strong>Quando o envio direto falha.</strong> O Formspree encaminha o pedido ao Gmail do responsável.
+  No computador do responsável, uma automação do Codex da OpenAI consulta, a cada 15 minutos
+  enquanto está em execução, os avisos do Formspree relativos a pedidos de acesso ao Caderno CFC.
+  O Codex processa o nome, o e-mail e o exame informado para conferir e atender o pedido, inclusive
+  para verificar se já existe um código para esse e-mail. A conferência pode demorar. O responsável
+  pode intervir quando o atendimento automático precisar de ajuda.</p>
+  <p>O controle local das tentativas usa identificadores opacos e o estado do atendimento para evitar
+  processar o mesmo aviso duas vezes. Esse controle não guarda nome, e-mail, exame ou código de
+  acesso em texto legível. O Codex consulta os avisos pela conexão com o Gmail do responsável.
+  O Google Apps Script continua com as permissões que já usava para registrar pedidos e enviar
+  mensagens, sem permissão de leitura da caixa de entrada.</p>
   <p><strong>Aviso de ativação.</strong> Quando seu código abre o caderno pela primeira vez num
   navegador, o site avisa o serviço de acessos uma única vez, para o desenvolvedor saber que o
   acesso foi usado e em quantos navegadores. O aviso leva a referência do código — os mesmos
@@ -193,9 +202,9 @@
   <table>
     <tr><th>Formulário</th><th>O que é enviado</th><th>Para quê</th></tr>
     <tr>
-      <td>Pedido de acesso, só se o serviço automático falhar</td>
-      <td>nome, e-mail e o exame que você estuda</td>
-      <td>mandar seu código por e-mail manualmente</td>
+      <td>Pedido de acesso pela rota de contingência</td>
+      <td>nome, e-mail, exame informado e diagnóstico técnico da tentativa de envio direto, quando disponível</td>
+      <td>registrar o pedido no Gmail do responsável para conferência e envio do código</td>
     </tr>
     <tr>
       <td>Sugestão ou problema (dentro do app web)</td>
